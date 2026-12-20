@@ -11,7 +11,28 @@ install -m 755 "$bin"/valkyria-{launcher,muninn} "$app/usr/bin/"
 install -m 644 LICENSE LICENSE.ru.txt "$app/usr/share/licenses/valk/"
 install -m 644 crates/valkyria-launcher/ui/app.png "$app/valk.png"
 ln -s valk.png "$app/.DirIcon"
-ln -s usr/bin/valkyria-launcher "$app/AppRun"
+# Ship the X11 keyboard bridge, which is absent on some minimal desktops.
+# Unpack the packages without installing them so the smoke test exercises the bundle.
+mkdir -p "$app/usr/lib" "$work/debs"
+(
+    cd "$work/debs"
+    apt-get download libxkbcommon-x11-0 libxcb-xkb1 libxkbcommon0 libxcb1
+    for package in *.deb; do dpkg-deb -x "$package" root; done
+    for lib in libxkbcommon-x11.so.0 libxcb-xkb.so.1; do
+        cp -L "root/usr/lib/x86_64-linux-gnu/$lib" "$app/usr/lib/"
+    done
+    for name in libxkbcommon-x11-0 libxcb-xkb1; do
+        cp -L "root/usr/share/doc/$name/copyright" "$app/usr/share/licenses/valk/$name.txt"
+    done
+)
+cat > "$app/AppRun" <<'EOF'
+#!/bin/sh
+set -eu
+here="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+export LD_LIBRARY_PATH="${LD_LIBRARY_PATH:+$LD_LIBRARY_PATH:}$here/usr/lib"
+exec "$here/usr/bin/valkyria-launcher" "$@"
+EOF
+chmod +x "$app/AppRun"
 cat > "$app/valk.desktop" <<'EOF'
 [Desktop Entry]
 Type=Application

@@ -100,7 +100,7 @@ cargo build --locked --release
 
 Run `target/release/valkyria-launcher` (append `.exe` on Windows). Keep the Muninn executable in the same folder. Run the launcher with `--check-bundle` to verify that it finds and starts the matching game binary without signing in.
 
-On Ubuntu, install `build-essential pkg-config libasound2-dev libxkbcommon-dev libwayland-dev libx11-dev libgl1-mesa-dev curl squashfs-tools`. Run `bash packaging/linux.sh` after the release build. On macOS, install the Xcode command line tools. Pass the directories containing the ARM64 and x86-64 release builds, in that order, to `bash packaging/macos.sh`. Both scripts write to `dist/`.
+On Ubuntu x86-64, install `build-essential pkg-config libasound2-dev libxkbcommon-dev libwayland-dev libx11-dev libgl1-mesa-dev curl squashfs-tools`. Run `bash packaging/linux.sh` after the release build. On macOS, install the Xcode command line tools. Pass the directories containing the ARM64 and x86-64 release builds, in that order, to `bash packaging/macos.sh`. Both scripts write to `dist/`.
 
 The [Desktop builds workflow](.github/workflows/desktop.yml) runs native builds and packages for both platforms. It can also be started manually from the Actions tab.
 

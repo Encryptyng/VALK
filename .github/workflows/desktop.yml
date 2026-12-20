@@ -1,8 +1,6 @@
 name: Desktop builds
 on:
   push:
-    branches: [desktop-ports]
-    paths-ignore: ['**.md']
     tags: ['desktop-v*']
   workflow_dispatch:
 permissions:
