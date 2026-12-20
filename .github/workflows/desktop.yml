@@ -43,7 +43,6 @@ jobs:
   linux:
     runs-on: ubuntu-22.04
     needs: build
-    if: ${{ !cancelled() }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -86,3 +85,20 @@ jobs:
           name: macOS-universal
           path: dist/*.dmg
           if-no-files-found: error
+  launcher-tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: rustup update stable --no-self-update
+      - name: Test platform defaults, storage and launch arguments
+        run: |
+          cargo +stable --config 'profile.dev.package."*".opt-level=0' test --locked -p valkyria-launcher --bin valkyria-launcher -- \
+            tests::desktop_data_is_independent_of_bundle_location \
+            tests::renderer_controls_backend_fast_path_and_device_override_together \
+            tests::legacy_accounts_cannot_launch_and_paths_are_explicit

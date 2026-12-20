@@ -77,7 +77,13 @@ impl GameSession {
         let (adapter, backend) = valkyria_render::hardware::window_gpu().unwrap_or(("Unknown GPU", "wgpu"));
         debug_overlay.gpu_adapter = adapter.to_owned();
         debug_overlay.gpu_backend = backend.to_owned();
-        debug_overlay.os_info = "Windows x86_64 (Rust native)".to_owned();
+        let platform = match std::env::consts::OS {
+            "macos" => "macOS",
+            "linux" => "Linux",
+            "windows" => "Windows",
+            other => other,
+        };
+        debug_overlay.os_info = format!("{platform} {} (Rust native)", std::env::consts::ARCH);
         debug_overlay.cpu_info = self.cpu_brand.clone();
         let (ram_used, ram_total) = detect_ram_usage_mb();
         debug_overlay.ram_used_mb = ram_used;

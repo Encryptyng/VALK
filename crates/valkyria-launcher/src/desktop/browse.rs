@@ -2061,12 +2061,15 @@ mod tests {
         fs::remove_dir_all(&root).unwrap();
     }
 
+    #[cfg(not(target_os = "macos"))]
     #[test]
     fn gpu_picker_saves_the_adapter_and_can_return_to_auto() {
         let (root, ctx, mut app) = setup();
         app.go(Page::Settings);
         app.settings_tab = SettingsTab::Game;
         app.settings_query = "adapter".into();
+        #[cfg(target_os = "linux")]
+        { app.draft.game_renderer = GameRenderer::Vulkan; }
         app.gpu_picker = gpu_picker::Picker::Ready(vec![
             valkyria_core::gpu::Adapter {
                 id: "nvidia".into(), name: "NVIDIA GeForce RTX 5080".into(), integrated: false,

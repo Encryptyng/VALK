@@ -1005,7 +1005,14 @@ pub fn detect_cpu_brand_string() -> String {
             }
         }
     }
-    format!("{cores}x x86_64 CPU")
+    #[cfg(all(target_os = "macos", target_arch = "aarch64"))]
+    if let Ok(out) = std::process::Command::new("/usr/sbin/sysctl")
+        .args(["-n", "machdep.cpu.brand_string"]).output()
+        && out.status.success()
+    {
+        return format!("{cores}x {}", String::from_utf8_lossy(&out.stdout).trim());
+    }
+    format!("{cores}x {} CPU", std::env::consts::ARCH)
 }
 
 /// Detect real current process working-set RAM and total system RAM in MB for F3 debug overlay.
@@ -1089,9 +1096,22 @@ pub(super) fn detect_ram_usage_mb_uncached() -> (u64, u64) {
         }
         (used_mb, total_mb)
     }
-    #[cfg(not(any(windows, target_os = "linux")))]
+    #[cfg(target_os = "macos")]
     {
-        (128, total_mb)
+        let mut info = std::mem::MaybeUninit::<libc::proc_taskinfo>::uninit();
+        let size = std::mem::size_of::<libc::proc_taskinfo>() as i32;
+        // SAFETY: proc_pidinfo gets an aligned buffer of the size for PROC_PIDTASKINFO.
+        let bytes = unsafe {
+            libc::proc_pidinfo(libc::getpid(), libc::PROC_PIDTASKINFO, 0,
+                info.as_mut_ptr().cast(), size)
+        };
+        let resident = if bytes == size {
+            // SAFETY: the OS returned the complete task info structure.
+            unsafe { info.assume_init() }.pti_resident_size
+        } else {
+            0
+        };
+        (resident / (1024 * 1024), total_mb)
     }
 }
 

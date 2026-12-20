@@ -296,6 +296,19 @@ pub fn detect_system_ram_mib() -> u64 {
             }
         }
     }
+    #[cfg(target_os = "macos")]
+    {
+        let mut bytes = 0u64;
+        let mut size = std::mem::size_of::<u64>();
+        // SAFETY: hw.memsize returns a uint64_t. A null newp performs a read.
+        let status = unsafe {
+            libc::sysctlbyname(c"hw.memsize".as_ptr(), std::ptr::addr_of_mut!(bytes).cast(),
+                &mut size, std::ptr::null_mut(), 0)
+        };
+        if status == 0 && bytes > 0 {
+            return bytes / (1024 * 1024);
+        }
+    }
     8192
 }
 

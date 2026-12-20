@@ -1105,6 +1105,26 @@ mod tests {
         fs::remove_dir_all(&root).unwrap();
     }
 
+    #[cfg(unix)]
+    #[test]
+    fn desktop_data_is_independent_of_bundle_location() {
+        let home = Path::new("/home/test user");
+        let default_path = data_root(home, Some(PathBuf::from("relative")));
+        let custom = data_root(home, Some(PathBuf::from("/tmp/test-data")));
+        #[cfg(target_os = "macos")]
+        {
+            assert_eq!(default_path, home.join("Library/Application Support/VALK"));
+            assert_eq!(custom, default_path);
+            assert_eq!(GameRenderer::default().backend(), ("metal", "0"));
+        }
+        #[cfg(target_os = "linux")]
+        {
+            assert_eq!(default_path, home.join(".local/share/valk"));
+            assert_eq!(custom, Path::new("/tmp/test-data/valk"));
+            assert_eq!(GameRenderer::default().backend(), ("auto", "0"));
+        }
+    }
+
     #[test]
     fn renderer_controls_backend_fast_path_and_device_override_together() {
         for (renderer, backend, fast, gpu) in [
