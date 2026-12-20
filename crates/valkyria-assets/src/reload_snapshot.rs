@@ -423,10 +423,10 @@ pub fn load_pack_icon_png(path: &Path) -> Option<RgbaTexture> {
             entry.read_to_end(&mut buf).ok()?;
         } else {
             let matched = (0..archive.len()).find_map(|idx| {
-                let raw = archive.name_for_index(idx)?;
+                let raw = archive.name_for_index(idx)?.ok()?;
                 let trimmed = raw.replace('\\', "/");
                 let clean = trimmed.trim_start_matches("./").trim_start_matches('/');
-                (clean == "pack.png").then(|| raw.to_owned())
+                (clean == "pack.png").then(|| raw.into_owned())
             })?;
             let mut entry = archive.by_name(&matched).ok()?;
             entry.read_to_end(&mut buf).ok()?;

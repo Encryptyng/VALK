@@ -84,7 +84,7 @@ impl VirtualShaderFs {
                 if zf.is_dir() {
                     continue;
                 }
-                let name = zf.name().replace('\\', "/");
+                let name = zf.name().map_err(|e| format!("zip entry {i} name: {e}"))?.replace('\\', "/");
                 let mut buf = Vec::with_capacity(zf.size().min(16 * 1024 * 1024) as usize);
                 zf.read_to_end(&mut buf)
                     .map_err(|e| format!("read zip entry '{name}': {e}"))?;

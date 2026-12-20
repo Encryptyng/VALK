@@ -912,13 +912,13 @@ fn find_zip_lang_entries(archive: &ZipArchive<File>, lang_code: &str) -> Vec<Str
     let mut other_entries = Vec::new();
 
     for i in 0..archive.len() {
-        if let Some(name) = archive.name_for_index(i) {
-            if is_lang_asset_entry(name, lang_code) {
+        if let Some(Ok(name)) = archive.name_for_index(i) {
+            if is_lang_asset_entry(&name, lang_code) {
                 let norm = name.replace('\\', "/");
                 if norm.starts_with("assets/minecraft/lang/") {
-                    minecraft_entries.push(name.to_owned());
+                    minecraft_entries.push(name.into_owned());
                 } else {
-                    other_entries.push(name.to_owned());
+                    other_entries.push(name.into_owned());
                 }
             }
         }

@@ -422,10 +422,10 @@ impl ResourcePackSource {
         let mut domains = BTreeSet::new();
 
         for idx in 0..archive.len() {
-            let Some(raw_name) = archive.name_for_index(idx) else {
+            let Some(raw_name) = archive.name_for_index(idx).transpose()? else {
                 continue;
             };
-            let normalized = normalize_archive_entry(raw_name);
+            let normalized = normalize_archive_entry(&raw_name);
             if normalized.is_empty() || raw_name.ends_with('/') || raw_name.ends_with('\\') {
                 // Still inspect directory entries under `assets/<domain>/` for domain discovery.
                 if let Some(domain) = extract_valid_domain(&normalized) {
@@ -440,7 +440,7 @@ impl ResourcePackSource {
 
             if !entry_index.contains_key(&normalized) {
                 sorted_entries.push(normalized.clone());
-                entry_index.insert(normalized, raw_name.to_owned());
+                entry_index.insert(normalized, raw_name.into_owned());
             }
         }
         sorted_entries.sort();

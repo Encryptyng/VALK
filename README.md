@@ -13,14 +13,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Encryptyng/VALK/releases/download/v0.2.13/VALK-Setup-x64.exe"><img src="docs/readme/download.svg" width="272" alt="Download VALK for Windows x64"></a><br>
-  <sub>v0.2.13 · Windows x64 · Personal, non-commercial use</sub>
+  <a href="https://github.com/Encryptyng/VALK/releases/download/v0.2.14/VALK-Setup-x64.exe"><img src="docs/readme/download.svg" width="272" alt="Download VALK for Windows x64"></a><br>
+  <sub>v0.2.14 · Windows x64 · Personal, non-commercial use</sub>
 </p>
 
 <p align="center">
   <a href="https://valkclient.com/">Website</a> &nbsp;·&nbsp;
   <a href="https://discord.gg/valkyria">Join Discord</a> &nbsp;·&nbsp;
-  <a href="https://github.com/Encryptyng/VALK/releases/tag/v0.2.13">Release notes</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Encryptyng/VALK/releases/tag/v0.2.14">Release notes</a> &nbsp;·&nbsp;
   <a href="#build-from-source">Build from source</a>
 </p>
 
@@ -34,7 +34,7 @@ Redistributing the client or its source, releasing a rebranded version and makin
 
 ## First launch
 
-1. Close any running copy of VALK and run [VALK-Setup-x64.exe](https://github.com/Encryptyng/VALK/releases/download/v0.2.13/VALK-Setup-x64.exe). The installer includes both the launcher and Muninn.
+1. Close any running copy of VALK and run [VALK-Setup-x64.exe](https://github.com/Encryptyng/VALK/releases/download/v0.2.14/VALK-Setup-x64.exe). The installer includes both the launcher and Muninn.
 2. Select **Sign in with Microsoft** and complete sign-in in your browser. Use an account that owns Minecraft Java Edition.
 3. Choose **Muninn** and click **Set up and play** or **Launch**. VALK looks for your existing 1.8.9 files and downloads missing resources from Mojang.
 4. Press **Right Shift** in game to open the mod library. Choose **Edit HUD** to drag, resize or lock widgets.
@@ -83,7 +83,7 @@ Use a current stable Rust toolchain with Rust 2024 support and a native linker. 
 cargo build --locked --release
 ```
 
-Run `target/release/valkyria-launcher.exe` on Windows. Keep `valkyria-muninn.exe` in the same folder. For a source snapshot, download [VALK-source-0.2.13.zip](https://github.com/Encryptyng/VALK/releases/download/v0.2.13/VALK-source-0.2.13.zip).
+Run `target/release/valkyria-launcher.exe` on Windows. Keep `valkyria-muninn.exe` in the same folder. For a source snapshot, download [VALK-source-0.2.14.zip](https://github.com/Encryptyng/VALK/releases/download/v0.2.14/VALK-source-0.2.14.zip).
 
 <details>
 <summary><b>Workspace and tests</b></summary>

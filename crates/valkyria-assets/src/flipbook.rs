@@ -867,7 +867,7 @@ impl FlipbookAnimator {
         let mut candidates: Vec<(AtlasDomain, String, String)> = Vec::new();
 
         for i in 0..archive.len() {
-            let Some(entry_name) = archive.name_for_index(i) else {
+            let Some(entry_name) = archive.name_for_index(i).transpose()? else {
                 continue;
             };
             if !entry_name.ends_with(".png.mcmeta") {
@@ -877,12 +877,12 @@ impl FlipbookAnimator {
                 .strip_prefix(BLOCK_TEXTURES_PREFIX)
                 .and_then(|s| s.strip_suffix(".png.mcmeta"))
             {
-                candidates.push((AtlasDomain::Blocks, stem.to_owned(), entry_name.to_owned()));
+                candidates.push((AtlasDomain::Blocks, stem.to_owned(), entry_name.into_owned()));
             } else if let Some(stem) = entry_name
                 .strip_prefix(ITEM_TEXTURES_PREFIX)
                 .and_then(|s| s.strip_suffix(".png.mcmeta"))
             {
-                candidates.push((AtlasDomain::Items, stem.to_owned(), entry_name.to_owned()));
+                candidates.push((AtlasDomain::Items, stem.to_owned(), entry_name.into_owned()));
             }
         }
 

@@ -392,7 +392,7 @@ impl VanillaAssets {
         let mut blockstates = 0;
         let mut block_models = 0;
         for i in 0..archive.len() {
-            if let Ok(entry) = archive.name_for_index(i).ok_or(()) {
+            if let Some(entry) = archive.name_for_index(i).transpose()? {
                 if entry.starts_with("assets/minecraft/textures/blocks/") && entry.ends_with(".png")
                 {
                     block_textures += 1;
@@ -507,9 +507,9 @@ impl VanillaAssets {
     /// List all archive entry paths starting with `prefix`, sorted lexicographically.
     pub fn list_entries_with_prefix(&self, prefix: &str) -> Vec<String> {
         let mut names: Vec<String> = (0..self.archive.len())
-            .filter_map(|i| self.archive.name_for_index(i))
+            .filter_map(|i| self.archive.name_for_index(i)?.ok())
             .filter(|n| n.starts_with(prefix) && !n.ends_with('/'))
-            .map(str::to_owned)
+            .map(|name| name.into_owned())
             .collect();
         names.sort();
         names
@@ -518,7 +518,7 @@ impl VanillaAssets {
     /// List all blockstate stem names (`assets/minecraft/blockstates/<name>.json`), sorted.
     pub fn list_blockstates(&self) -> Vec<String> {
         let mut names: Vec<String> = (0..self.archive.len())
-            .filter_map(|i| self.archive.name_for_index(i))
+            .filter_map(|i| self.archive.name_for_index(i)?.ok())
             .filter_map(|n| {
                 n.strip_prefix("assets/minecraft/blockstates/")
                     .and_then(|s| s.strip_suffix(".json"))
@@ -532,7 +532,7 @@ impl VanillaAssets {
     /// List all block model stem names (`assets/minecraft/models/block/<name>.json`), sorted.
     pub fn list_block_models(&self) -> Vec<String> {
         let mut names: Vec<String> = (0..self.archive.len())
-            .filter_map(|i| self.archive.name_for_index(i))
+            .filter_map(|i| self.archive.name_for_index(i)?.ok())
             .filter_map(|n| {
                 n.strip_prefix("assets/minecraft/models/block/")
                     .and_then(|s| s.strip_suffix(".json"))
@@ -561,8 +561,9 @@ impl VanillaAssets {
 
     fn build_tile_atlas(&mut self, prefix: &str) -> Result<BlockAtlas, AssetError> {
         let mut names: Vec<String> = (0..self.archive.len())
-            .filter_map(|i| self.archive.name_for_index(i).map(str::to_owned))
+            .filter_map(|i| self.archive.name_for_index(i)?.ok())
             .filter(|n| n.starts_with(prefix) && n.ends_with(".png"))
+            .map(|name| name.into_owned())
             .collect();
         names.sort();
 
