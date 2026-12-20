@@ -1,6 +1,8 @@
 name: Desktop builds
 on:
   push:
+    branches: [desktop-ports]
+    paths-ignore: ['**.md']
     tags: ['desktop-v*']
   workflow_dispatch:
 permissions:
@@ -41,6 +43,7 @@ jobs:
   linux:
     runs-on: ubuntu-22.04
     needs: build
+    if: ${{ !cancelled() }}
     steps:
       - uses: actions/checkout@v6
         with:

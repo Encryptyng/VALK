@@ -90,7 +90,7 @@ pub(crate) fn local_wall_clock_hms() -> (u8, u8, u8) {
     }
     #[cfg(unix)]
     {
-        let now = jiff::Zoned::now();
+        let now = jiff::ZonedDateTime::now();
         (now.hour() as u8, now.minute() as u8, now.second() as u8)
     }
 }

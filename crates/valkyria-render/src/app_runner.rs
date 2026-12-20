@@ -612,7 +612,8 @@ impl App {
             || self.keys.contains(&KeyCode::ShiftRight);
         let ctrl_down = self.keys.contains(&KeyCode::ControlLeft)
             || self.keys.contains(&KeyCode::ControlRight)
-                        || (cfg!(target_os = "macos") && (self.keys.contains(&KeyCode::SuperLeft) || self.keys.contains(&KeyCode::SuperRight)));
+            || (cfg!(target_os = "macos")
+                && (self.keys.contains(&KeyCode::SuperLeft) || self.keys.contains(&KeyCode::SuperRight)));
         let allow_move = !self.screen_open;
         let cam_right = self.camera.right();
         let cam_up = self.camera.up();
@@ -1026,7 +1027,8 @@ impl ApplicationHandler for App {
                 ElementState::Pressed => {
                     let ctrl_down = self.keys.contains(&KeyCode::ControlLeft)
                         || self.keys.contains(&KeyCode::ControlRight)
-                        || (cfg!(target_os = "macos") && (self.keys.contains(&KeyCode::SuperLeft) || self.keys.contains(&KeyCode::SuperRight)));
+                        || (cfg!(target_os = "macos")
+                            && (self.keys.contains(&KeyCode::SuperLeft) || self.keys.contains(&KeyCode::SuperRight)));
                     if let PhysicalKey::Code(code) = physical_key {
                         if !repeat {
                             self.pending_last_pressed_key_name = Some(keycode_name(code));
