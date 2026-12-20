@@ -1,7 +1,7 @@
 name: Desktop builds
 on:
   push:
-    branches: [desktop-ports]
+    tags: ['desktop-v*']
   workflow_dispatch:
 permissions:
   contents: read
@@ -36,5 +36,50 @@ jobs:
         with:
           name: binaries-${{ matrix.os }}
           path: binaries.tar.gz
-          retention-days: 3
+          retention-days: 7
+          if-no-files-found: error
+  linux:
+    runs-on: ubuntu-22.04
+    needs: build
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: binaries-ubuntu-22.04
+      - name: Make and smoke-test the AppImage
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y squashfs-tools libasound2 xvfb xauth xdotool mesa-vulkan-drivers
+          mkdir linux
+          tar xzf binaries.tar.gz -C linux
+          bash packaging/linux.sh linux
+          xvfb-run -a bash packaging/test-linux.sh
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Linux-x86_64
+          path: dist/*.AppImage
+          if-no-files-found: error
+  mac:
+    runs-on: macos-15
+    needs: build
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: binaries-macos-*
+      - name: Make and smoke-test the universal disk image
+        run: |
+          for os in macos-15 macos-15-intel; do
+            mkdir "$os"
+            tar xzf "binaries-$os/binaries.tar.gz" -C "$os"
+          done
+          bash packaging/macos.sh macos-15 macos-15-intel
+      - uses: actions/upload-artifact@v6
+        with:
+          name: macOS-universal
+          path: dist/*.dmg
           if-no-files-found: error
