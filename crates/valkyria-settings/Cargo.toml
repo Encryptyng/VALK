@@ -1,0 +1,13 @@
+[package]
+name = "valkyria-settings"
+version = "0.1.0"
+edition = "2024"
+license-file.workspace = true
+publish.workspace = true
+description = "Vanilla Minecraft 1.8.9 options.txt parser/serializer, LWJGL2 keycode mapping, and Project Valkyria graphics settings"
+
+
+[dependencies]
+valkyria-core = { path = "../valkyria-core" }
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"

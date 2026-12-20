@@ -1,0 +1,13 @@
+[package]
+name = "valkyria-entities"
+version = "0.1.0"
+edition = "2024"
+license-file.workspace = true
+publish.workspace = true
+description = "Exact Minecraft 1.8.9 entity tracking, 3-tick interpolation, and combat raycast for Project Valkyria"
+
+[dependencies]
+glam = "0.29"
+valkyria-core = { path = "../valkyria-core" }
+valkyria-nbt = { path = "../valkyria-nbt" }
+

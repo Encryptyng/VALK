@@ -1,0 +1,15 @@
+[package]
+name = "valkyria-assets"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+publish.workspace = true
+description = "Zero-Java asset loader & texture atlas builder reading directly from official Minecraft 1.8.9 jar"
+
+[dependencies]
+image.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha1.workspace = true
+thiserror.workspace = true
+zip.workspace = true

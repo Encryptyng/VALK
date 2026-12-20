@@ -1,0 +1,78 @@
+[workspace]
+resolver = "2"
+default-members = ["crates/valkyria-muninn", "crates/valkyria-launcher"]
+members = [
+    "crates/valkyria-core",
+    "crates/valkyria-assets",
+    "crates/valkyria-protocol",
+    "crates/valkyria-world",
+    "crates/valkyria-physics",
+    "crates/valkyria-nbt",
+    "crates/valkyria-chat",
+    "crates/valkyria-entities",
+    "crates/valkyria-models",
+    "crates/valkyria-inventory",
+    "crates/valkyria-settings",
+    "crates/valkyria-audio",
+    "crates/valkyria-ui",
+    "crates/valkyria-auth",
+    "crates/valkyria-launcher",
+    "crates/valkyria-particles",
+    "crates/valkyria-mesher",
+    "crates/valkyria-region",
+    "crates/valkyria-server",
+    "crates/valkyria-render",
+    "crates/valkyria-muninn",
+]
+
+[workspace.package]
+version = "0.2.13"
+edition = "2024"
+license-file = "LICENSE"
+publish = false
+
+[workspace.dependencies]
+bytemuck = { version = "1.22", features = ["derive"] }
+glam = "0.29"
+image = { version = "0.25", default-features = false, features = ["png"] }
+log = "0.4"
+env_logger = "0.11"
+pollster = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha1 = "0.10"
+thiserror = "2"
+wgpu = "24"
+winit = "0.30"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+flate2 = "1"
+
+[profile.dev]
+debug = "line-tables-only"
+codegen-units = 256
+
+# Compile third-party dependencies once at opt-level=2 for 10-20x faster PNG/zlib/math/wgpu in dev & tests
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+# Optimize hot pure-math & worldgen crates in test profile so worldgen/physics sweeps run 15-25x faster
+[profile.test.package.valkyria-world]
+opt-level = 2
+[profile.test.package.valkyria-core]
+opt-level = 2
+[profile.test.package.valkyria-physics]
+opt-level = 2
+
+[profile.fast]
+inherits = "release"
+lto = false
+codegen-units = 16
+incremental = true
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

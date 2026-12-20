@@ -1,0 +1,10 @@
+[package]
+name = "valkyria-core"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+publish.workspace = true
+description = "Core Minecraft 1.8.9 types, coordinates, AABBs, and exact Java MathHelper parity"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }

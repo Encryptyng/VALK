@@ -1,0 +1,13 @@
+[package]
+name = "valkyria-models"
+version = "0.1.0"
+edition = "2024"
+license-file.workspace = true
+publish.workspace = true
+description = "Exact Minecraft 1.8.9 entity models, box UV unwrapping, and biped/player animations for Project Valkyria"
+
+
+[dependencies]
+bytemuck = { version = "1.22", features = ["derive"] }
+glam = "0.29"
+valkyria-core = { path = "../valkyria-core" }

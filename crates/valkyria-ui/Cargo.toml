@@ -1,0 +1,15 @@
+[package]
+name = "valkyria-ui"
+version = "0.1.0"
+edition = "2024"
+license-file.workspace = true
+publish.workspace = true
+description = "Zero-bloat GPU-ready 2D UI/HUD geometry builder and native PvP mod suite for Project Valkyria"
+
+[dependencies]
+ab_glyph = "0.2"
+bytemuck = { version = "1.22", features = ["derive"] }
+valkyria-core = { path = "../valkyria-core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+

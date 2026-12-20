@@ -1,0 +1,13 @@
+[package]
+name = "valkyria-nbt"
+version = "0.1.0"
+edition = "2024"
+license-file.workspace = true
+publish.workspace = true
+description = "Minecraft 1.8.9 binary NBT codec, ItemStack wire codec, and vanilla item registry"
+
+
+[dependencies]
+flate2 = "1"
+valkyria-core = { path = "../valkyria-core" }
+thiserror = "2"

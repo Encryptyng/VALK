@@ -1,0 +1,31 @@
+VALK · Personal Use License and EULA
+20 December 2026 · Version 1.0
+
+Scope
+Copyright © 2026 VALK contributors. All rights reserved except as stated below. This agreement covers the VALK launcher, the Muninn client, their source code and binaries, and original VALK assets that the rights holders are entitled to license. It applies to copies distributed under this agreement. Public access to the source lets you inspect and customize VALK. It does not grant a general right to redistribute or commercialize it.
+
+Your personal copy
+The rights holders grant you, as an individual, a worldwide, royalty-free, non-exclusive, non-transferable license to read, download, privately copy, build, install, run, study and modify VALK solely for your own personal, non-commercial use. You may keep private backups and run your own modified builds on devices you control. You may play on multiplayer servers subject to their rules. You can share links to the official project.
+
+No redistribution
+Except for the platform rights below or with prior written permission, do not publish, distribute, sublicense, upload, mirror, lend or give others the software, its source, its assets or modified versions, in whole or in part. This includes free downloads, repacks, patches containing VALK code, mod packs and modified builds shared with friends. Keep your changes private.
+
+No commercial use
+Do not sell, rent, monetize, license for a fee or otherwise exploit VALK or its derivatives for commercial advantage. This includes paid access or support, advertising or affiliate revenue from distributing VALK, paid add-ons based on VALK, bundling VALK with another product and using its code or assets in a commercial client or hosted service. Offering a build for free does not permit indirect monetization.
+
+Attribution and branding
+Do not claim authorship or ownership of other people’s work, remove copyright or license notices, rebrand VALK as your own product, or imply official endorsement of a modified build. This license grants no trademark rights. You retain any rights in your original changes, subject to the restrictions on the VALK material they contain.
+
+GitHub and third-party rights
+GitHub and its users retain the rights granted by the GitHub Terms of Service, including viewing and forking a public repository within GitHub. This exception does not grant a separate right to publish modified builds, commercialize forks or redistribute VALK outside those rights. Keep private modifications out of public forks.
+Third-party software, fonts, icons, artwork and other material remain subject to their own licenses. Those licenses control their respective components. This agreement does not revoke rights already granted under other licenses or limit rights that applicable law makes non-waivable, including applicable interoperability rights.
+
+Minecraft
+VALK is an unofficial project. It is not approved by or associated with Mojang or Microsoft. You need a licensed copy of Minecraft Java Edition to play. No rights to Minecraft, Microsoft accounts, third-party services or their assets are granted. The original Minecraft archive is not included.
+
+Termination and warranty
+If you do not accept this license, do not exercise the permissions it offers. You may terminate it by stopping use and deleting your copies. The rights holders may terminate it for a material breach to the extent allowed by law. On termination, stop using and remove copies made under this license.
+To the extent permitted by law, the software is supplied as is, without warranties of fitness, merchantability or non-infringement. Nothing here limits mandatory consumer protections or excludes liability that cannot lawfully be excluded.
+
+Other permissions
+For redistribution, commercial use or other permissions, obtain written authorization from the relevant rights holders in advance. Contact encrypted@valkclient.com. This agreement does not restrict rights holders from licensing their own work separately.

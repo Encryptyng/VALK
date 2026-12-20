@@ -1,0 +1,36 @@
+VALK · Privacy Policy
+20 December 2026 · Revision 4
+
+Who is responsible
+VALK (Valkyria) is maintained by Encryptyng and the VALK team. This notice covers valkclient.com, valk.ing, the launcher, Muninn and updates. You can contact the administrators privately at encrypted@valkclient.com. Never share passwords, login codes or tokens. This notice explains data use. Two optional statistics switches start on. You can turn either off before playing. Discord sharing starts off.
+
+Visiting the site
+Cloudflare hosts and protects the website. It receives connection details such as IP addresses, request times, paths and browser headers to deliver files and filter abuse. The site stores your language, theme, glass and snowfall choices in local storage until you clear site data. The site does not use advertising pixels or build advertising profiles.
+
+Downloads and updates
+When you request an installer, the hosting provider receives the network request. GitHub counts downloads of each release file and may require a signed-in account. The site counts clicks on Download and Join Discord as hourly and daily totals. The site delivery service counts installer and update transfers. Cloudflare also uses IP addresses transiently to rate-limit requests. These counts do not identify unique people or completed installations. We do not save IP addresses, identifiers or full URLs in those counters.
+When automatic updates are enabled in Setup (on by default for new installations with an update channel), the installed launcher checks for updates on startup. The request includes the installed version. From version 0.2.13, website builds check valkclient.com and GitHub builds check GitHub first with valkclient.com as a fallback. Earlier GitHub builds may need one manual upgrade. Rerun Setup to change this choice.
+
+Sign-in and play
+Sign-in takes place with Microsoft, Xbox and Minecraft services. VALK receives authentication tokens, ownership status and profile details such as your player name, UUID and skin information. The launcher keeps account tokens in an encrypted cache on your device. It does not ask for your Microsoft password. Minecraft services also supply game files and textures.
+For multiplayer, the servers you select or query can receive your IP address and connection information. When you join, they also receive your game profile, actions and chat. Server resource packs and external skins can involve requests to other hosts. Server operators set their own rules and retention periods.
+
+Local storage
+Settings, saved servers, profiles, screenshots, resource packs, game files and worlds stay on your device unless you share them or use network features. The launcher keeps playtime locally. It records acceptance of the terms and license with their revision and date. The local game log can include server addresses, names or chat. Review it before sharing.
+In Manage accounts, Sign out removes the active saved sign-in from this device. Use Remove for each other saved account. This does not delete your Microsoft account. You can clear browser site data separately. Local files and settings may survive uninstall. Back up your worlds before deleting files. Clearing the launcher settings also removes the local record of acceptance.
+
+Optional activity sharing
+Discord Rich Presence is off by default. When you enable it, VALK asks the Discord desktop app to show launcher or game activity and elapsed time. A second option includes Hypixel and a recognized mode. Discord controls who can see it under your Discord settings. Turn either option off in Settings → Launcher settings and save.
+In version 0.2.13 and later, launch statistics and online estimates are enabled by default when you have no saved preference. Neither is required to play. Turn off either switch on the first screen or under Settings → Launcher settings → Privacy, then select Save changes. Your choice is saved locally. Accepting the terms is separate from these switches.
+Launch statistics send the app version and a game start or preparation result. While both game and launcher are running, the online option sends one signal per minute. All online signals have the same content. The service counts signals in the last complete minute, not unique players. These requests contain no account, player name, server address, chat, hardware ID or session identifier. Cloudflare sees connection details and uses IP addresses to limit abuse. Turning a switch off stops further signals of that type. Existing totals cannot be linked back to an individual.
+
+Team statistics
+The VALK team uses Discord to review aggregate statistics. Hourly summaries can show download requests, button clicks, update transfers, reported launches, failures and estimated online counts. Reports contain no player names, IP addresses, chat or individual session values. Members with server management permissions can request a private report in the reporting channel. Discord sends the app their command, selected period, member and channel information to authorize the request. VALK does not save these command details. Discord processes messages under its own policies. Reports may stay in the channel until deleted.
+
+Retention and recipients
+Daily and hourly totals are kept for 90 days. Minute totals are kept for up to one hour. Cleanup normally runs every five minutes. Provider backups and security logs may last longer under their own policies. If you request support, the team uses your contact and message to respond and keeps them as needed to resolve the matter or comply with legal duties. We do not sell personal data or use automated decisions with legal or similarly significant effects.
+Cloudflare, GitHub, Microsoft, Discord, email providers and game servers may process data outside your country. Their privacy notices explain their own processing. Where required for transfers we control, applicable safeguards such as adequacy decisions or standard contractual clauses must be in place. Contact us for details.
+
+Choices and rights
+Where the GDPR applies, we rely on performance of the service you request for account access, game connections and delivery, legitimate interests in security, reliability and aggregate service measurement where permitted, and consent for Discord sharing. A default setting is not consent. Legal obligations may require us to keep certain records. Declining optional sharing does not block play. If you need parental authorization, turn off both counters and leave Discord off until it is in place.
+Depending on applicable law you may request access, correction, erasure, restriction or portability, object to processing, withdraw consent without affecting earlier lawful processing, or complain to your local data protection authority. Contact us privately to make a request. We may need to verify your authority. We cannot retrieve device-only files or identify your activity in aggregate totals.

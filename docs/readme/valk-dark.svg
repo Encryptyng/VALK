@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="176" viewBox="0 -7 160 44">
+  <title>VALK</title>
+  <defs><linearGradient id="ink" x2="95%" y2="65%"><stop offset="0.0" stop-color="#f8f6ff"/><stop offset="0.5" stop-color="#d5c1ff"/><stop offset="1.0" stop-color="#ad82ff"/></linearGradient></defs>
+  <g fill="url(#ink)" transform="translate(5 0) skewX(-8)">
+    <path d="M0 1H11L21 22 31 1H42L26 31H16Z"/>
+    <path d="M32 31 48 1H59L75 31H64L61 25H48L51.5 18H57.5L53.5 10 43 31Z"/>
+    <path d="M78 1H88V23H113L109 31H78Z"/>
+    <path d="M116 1H126V13H130L142 1H155L139.5 16 155 31H141L130 20H126V31H116Z"/>
+  </g>
+</svg>

@@ -1,0 +1,44 @@
+[package]
+build = "../../branding/windows.rs"
+name = "valkyria-muninn"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+publish.workspace = true
+description = "Valkyria Muninn for Minecraft 1.8.9"
+
+[dependencies]
+image = { workspace = true, features = ["bmp", "jpeg", "webp", "gif", "tga"] }
+env_logger.workspace = true
+glam.workspace = true
+valkyria-assets = { path = "../valkyria-assets" }
+valkyria-audio = { path = "../valkyria-audio", features = ["live-output"] }
+valkyria-auth = { path = "../valkyria-auth" }
+valkyria-chat = { path = "../valkyria-chat" }
+valkyria-core = { path = "../valkyria-core" }
+valkyria-entities = { path = "../valkyria-entities" }
+valkyria-inventory = { path = "../valkyria-inventory" }
+valkyria-launcher = { path = "../valkyria-launcher", default-features = false }
+valkyria-mesher = { path = "../valkyria-mesher" }
+valkyria-models = { path = "../valkyria-models" }
+valkyria-nbt = { path = "../valkyria-nbt" }
+valkyria-particles = { path = "../valkyria-particles" }
+valkyria-physics = { path = "../valkyria-physics" }
+valkyria-protocol = { path = "../valkyria-protocol" }
+valkyria-region = { path = "../valkyria-region" }
+valkyria-render = { path = "../valkyria-render" }
+valkyria-server = { path = "../valkyria-server" }
+valkyria-settings = { path = "../valkyria-settings" }
+valkyria-ui = { path = "../valkyria-ui" }
+valkyria-world = { path = "../valkyria-world" }
+log.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha1.workspace = true
+
+[target.'cfg(windows)'.dependencies.clipboard-win]
+version = "5.4"
+
+[target.'cfg(windows)'.dependencies.windows-sys]
+version = "0.61"
+features = ["Win32_UI_Controls_Dialogs","Win32_UI_WindowsAndMessaging"]

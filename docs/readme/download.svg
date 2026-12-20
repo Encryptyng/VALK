@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="656" height="116" viewBox="0 0 328 58">
+  <title>Download VALK for Windows x64</title>
+  <defs>
+    <linearGradient id="top" x2="0" y2="100%">
+      <stop stop-color="#dfd0ff"/>
+      <stop offset="1" stop-color="#af90fc"/>
+    </linearGradient>
+  </defs>
+  <path fill="#412484" d="M8 0H320V4H324V8H328V50H324V54H320V58H8V54H4V50H0V8H4V4H8Z"/>
+  <path fill="#8661da" d="M9 2H319V6H323V9H326V49H322V52H319V56H9V52H6V49H2V9H6V6H9Z"/>
+  <path fill="url(#top)" d="M9 2H319V6H323V9H326V44H322V48H319V51H9V48H6V44H2V9H6V6H9Z"/>
+  <path fill="#f3edff" d="M9 2H319V4H9Z"/>
+  <g fill="#241343">
+    <path d="M36 15H40V26H44V23H47V27H44V30H41V33H35V30H32V27H29V23H32V26H36ZM27 32H30V36H46V32H49V39H27Z"/>
+    <text x="179" y="33" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle">Download for Windows</text>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+VALK · Terms of Service
+20 December 2026 · Revision 4
+
+Who these terms cover
+VALK (Valkyria) is maintained by Encryptyng and the VALK team. These terms apply to the VALK website, launcher, Muninn client and update service. You can read the documents in the launcher before signing in. Contact the team privately at encrypted@valkclient.com. Never share passwords, login codes or tokens.
+
+Your account and eligibility
+Use your own licensed Minecraft Java Edition account. Follow the Microsoft Services Agreement, Minecraft EULA and the rules of the servers you join. If you cannot enter this agreement under local law, ask a parent or guardian to review it with you and obtain any required permission. Turn off optional statistics and leave Discord sharing off unless you can consent to it yourself or have the required parental authorization.
+
+Personal use
+The VALK Personal Use License and EULA governs the source code, builds and original VALK material released under it. You may compile and modify a private copy for yourself. Redistribution, commercial use and releasing a rebranded client require written permission, subject to the exceptions in the license.
+
+Fair play
+Do not use VALK to compromise accounts, distribute malware, harass players, evade server restrictions or interfere with services. Servers decide which mods they allow. Check their rules before enabling a feature. VALK cannot guarantee access to a server or reverse a server ban.
+
+Updates and availability
+When enabled in Setup (the default on a new installation with an update channel), the launcher checks for updates at startup. It verifies the signature on the update manifest and the installer checksum before running an automatic update. From version 0.2.13, website installations use valkclient.com. GitHub installations on version 0.2.13 or later try GitHub first and may use valkclient.com when GitHub is unavailable. You can change this option by rerunning Setup. Closing VALK before manual updates helps protect your files. Keep backups of worlds and settings. External providers can change or interrupt their services.
+
+Content and future features
+Only import files that you are allowed to use. You keep your rights to your own content. Importing a skin or panorama does not give VALK a right to sell it. This version offers no marketplace, paid balance or subscriptions. Any future sale would have its own terms before purchase.
+
+Ending use and changes
+You may stop using VALK at any time. Uninstalling the software leaves local game data in place. We may suspend access to our own services when necessary for safety or to address abuse. Material changes to these terms or the EULA require fresh acceptance in the launcher. Optional statistics can be disabled before play. New purposes require a separate choice.
+
+Your rights
+VALK is provided as available. To the extent allowed by law, we do not promise a particular frame rate, compatibility or uninterrupted operation. Nothing in these terms limits mandatory consumer rights or excludes liability where the law forbids it. You may use the remedies and courts available to you under applicable law.
+
+Independent project
+VALK is an unofficial Minecraft client. Mojang and Microsoft do not sponsor, approve or operate VALK. Minecraft is a trademark of its respective owner. See https://www.minecraft.net/eula and https://www.minecraft.net/usage-guidelines.

@@ -1,0 +1,15 @@
+[package]
+name = "valkyria-region"
+version = "0.1.0"
+edition = "2024"
+license-file.workspace = true
+publish.workspace = true
+description = "Vanilla Minecraft 1.8.9 Anvil region (.mca), chunk NBT, and level.dat loader for Project Valkyria"
+
+
+[dependencies]
+flate2 = "1"
+valkyria-core = { path = "../valkyria-core" }
+valkyria-nbt = { path = "../valkyria-nbt" }
+valkyria-world = { path = "../valkyria-world" }
+thiserror = "2"

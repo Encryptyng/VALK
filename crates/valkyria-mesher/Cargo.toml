@@ -1,0 +1,13 @@
+[package]
+name = "valkyria-mesher"
+version = "0.1.0"
+edition = "2024"
+license-file.workspace = true
+publish.workspace = true
+description = "Minecraft 1.8.9 baked JSON blockstate model cache and block-state-to-variant mapper for Project Valkyria"
+
+
+[dependencies]
+valkyria-assets = { path = "../valkyria-assets" }
+valkyria-core = { path = "../valkyria-core" }
+valkyria-world = { path = "../valkyria-world" }

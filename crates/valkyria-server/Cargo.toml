@@ -1,0 +1,21 @@
+[package]
+name = "valkyria-server"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+publish.workspace = true
+description = "1-to-1 Minecraft 1.8.9 (Protocol 47) Integrated Singleplayer & LAN Server built on single-source-of-truth crates"
+
+[dependencies]
+flate2.workspace = true
+valkyria-auth = { path = "../valkyria-auth" }
+valkyria-core = { path = "../valkyria-core" }
+valkyria-entities = { path = "../valkyria-entities" }
+valkyria-inventory = { path = "../valkyria-inventory" }
+valkyria-nbt = { path = "../valkyria-nbt" }
+valkyria-physics = { path = "../valkyria-physics" }
+valkyria-protocol = { path = "../valkyria-protocol" }
+valkyria-region = { path = "../valkyria-region" }
+valkyria-world = { path = "../valkyria-world" }
+serde_json.workspace = true
+thiserror.workspace = true
