@@ -90,6 +90,10 @@ fn parse_vanilla_cli_args(args: &[String]) -> VanillaCliArgs {
 }
 
 fn main() {
+    if std::env::args_os().nth(1).is_some_and(|arg| arg == "--version") {
+        println!("VALK Muninn {}", env!("CARGO_PKG_VERSION"));
+        return;
+    }
     // Exit before resolving game paths, initializing sign-in, or creating log files.
     if std::env::args_os().nth(1).is_some_and(|arg| arg == valkyria_core::gpu::LIST_ARG) {
         let adapters = valkyria_render::hardware::vulkan_adapters();

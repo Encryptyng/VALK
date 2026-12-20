@@ -586,6 +586,7 @@ impl HttpTransport for CurlHttpTransport {
             cmd.creation_flags(0x0800_0000); // CREATE_NO_WINDOW
         }
         cmd.args([
+            "--disable",
             "--silent",
             "--show-error",
             "--max-time",

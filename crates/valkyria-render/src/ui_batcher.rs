@@ -266,70 +266,39 @@ mod win_clipboard {
     }
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 mod win_clipboard {
-    use std::io::Write;
-    use std::process::{Command, Stdio};
+    use std::cell::RefCell;
+    // Keep ownership of the X11 selection until the event loop shuts down.
+    thread_local! {
+        static CLIP: RefCell<Option<arboard::Clipboard>> = const { RefCell::new(None) };
+    }
+
+    fn access<T>(f: impl FnOnce(&mut arboard::Clipboard) -> Result<T, arboard::Error>) -> Option<T> {
+        CLIP.with(|cell| {
+            let mut slot = cell.borrow_mut();
+            if slot.is_none() {
+                *slot = arboard::Clipboard::new().ok();
+            }
+            f(slot.as_mut()?).ok()
+        })
+    }
 
     pub fn read_text() -> Option<String> {
-        let try_cmd = |prog: &str, args: &[&str]| -> Option<String> {
-            let out = Command::new(prog).args(args).output().ok()?;
-            if out.status.success() {
-                String::from_utf8(out.stdout).ok()
-            } else {
-                None
-            }
-        };
-        if std::env::var_os("WAYLAND_DISPLAY").is_some() {
-            if let Some(t) = try_cmd("wl-paste", &["--no-newline"]) {
-                return Some(t);
-            }
-        }
-        try_cmd("xclip", &["-o", "-selection", "clipboard"])
-            .or_else(|| try_cmd("xsel", &["--clipboard", "--output"]))
+        access(|c| c.get_text())
     }
 
     pub fn write_text(text: &str) -> bool {
-        let try_write = |prog: &str, args: &[&str]| -> bool {
-            let Ok(mut child) = Command::new(prog)
-                .args(args)
-                .stdin(Stdio::piped())
-                .stdout(Stdio::null())
-                .stderr(Stdio::null())
-                .spawn()
-            else {
-                return false;
-            };
-            if let Some(mut stdin) = child.stdin.take() {
-                let _ = stdin.write_all(text.as_bytes());
-            }
-            child.wait().is_ok_and(|s| s.success())
-        };
-        if std::env::var_os("WAYLAND_DISPLAY").is_some() && try_write("wl-copy", &[]) {
-            return true;
-        }
-        try_write("xclip", &["-selection", "clipboard"])
-            || try_write("xsel", &["--clipboard", "--input"])
+        access(|c| c.set_text(text.to_owned())).is_some()
     }
 }
 
-#[cfg(not(any(windows, target_os = "linux")))]
-mod win_clipboard {
-    pub fn read_text() -> Option<String> {
-        None
-    }
-
-    pub fn write_text(_text: &str) -> bool {
-        false
-    }
-}
-
-/// Safely reads UTF-8 text from the OS clipboard (`CF_UNICODETEXT` on Windows, `None` elsewhere).
+/// Safely reads UTF-8 text from the OS clipboard.
 pub fn read_clipboard_text() -> Option<String> {
     win_clipboard::read_text()
 }
 
-/// Safely writes UTF-8 text to the OS clipboard (`CF_UNICODETEXT` on Windows, no-op elsewhere).
+/// Safely writes UTF-8 text to the OS clipboard.
 pub fn write_clipboard_text(text: &str) -> bool {
     win_clipboard::write_text(text)
 }

@@ -88,17 +88,10 @@ pub(crate) fn local_wall_clock_hms() -> (u8, u8, u8) {
             (st.second % 60) as u8,
         )
     }
-    #[cfg(not(windows))]
+    #[cfg(unix)]
     {
-        let secs = std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .map(|d| d.as_secs())
-            .unwrap_or(0);
-        (
-            ((secs / 3600) % 24) as u8,
-            ((secs / 60) % 60) as u8,
-            (secs % 60) as u8,
-        )
+        let now = jiff::Zoned::now();
+        (now.hour() as u8, now.minute() as u8, now.second() as u8)
     }
 }
 

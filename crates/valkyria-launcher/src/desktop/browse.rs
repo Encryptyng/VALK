@@ -931,8 +931,8 @@ impl Desktop {
             General,
             "appearance animated background launcher animation effects particles motion greeting анимация",
         );
-        let renderer = matches(Game, "minecraft settings graphics renderer rendering backend graphics api wgpu auto directx direct3d dx12 vulkan fast рендер рендерер графика вулкан директ икс");
-        let gpu = matches(Game, "minecraft settings graphics video card adapter gpu vulkan amd radeon nvidia intel integrated discrete видеокарта графика встроенная");
+        let renderer = matches(Game, "minecraft settings graphics renderer rendering backend graphics api wgpu auto metal directx direct3d dx12 vulkan fast рендер рендерер графика вулкан директ икс");
+        let gpu = !cfg!(target_os = "macos") && matches(Game, "minecraft settings graphics video card adapter gpu vulkan amd radeon nvidia intel integrated discrete видеокарта графика встроенная");
         let weak_gpu = matches(
             Game,
             "minecraft settings lightweight graphics weak gpu / uma mode integrated igpu graphics blur anti-aliasing fps lighter rendering performance слабая видеокарта графика встроенная производительность",

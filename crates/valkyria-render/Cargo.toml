@@ -6,6 +6,9 @@ license-file.workspace = true
 publish.workspace = true
 description = "wgpu (Vulkan / DX12 / Metal) voxel renderer, chunk mesher, and free-fly camera for 1.8.9"
 
+[target.'cfg(unix)'.dependencies]
+arboard = { version = "3.7", default-features = false }
+
 [dependencies]
 ash = "0.38"
 bytemuck.workspace = true
@@ -22,7 +25,8 @@ log.workspace = true
 naga = { version = "24.0", features = ["wgsl-in", "glsl-in", "spv-out"] }
 pollster.workspace = true
 raw-window-handle = "0.6"
-wgpu.workspace = true
+# Shared Vulkan interop code also compiles on Mac. The launcher selects Metal there.
+wgpu = { workspace = true, features = ["vulkan-portability"] }
 wgpu-hal = "24.0"
 winit.workspace = true
 zip.workspace = true

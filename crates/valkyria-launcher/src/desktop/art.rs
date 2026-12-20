@@ -24,6 +24,7 @@ pub fn fonts(ctx: &Context) {
             .join("Fonts");
     let body_candidates = [
         win_fonts.join("segoeui.ttf"),
+        PathBuf::from("/System/Library/Fonts/Supplemental/Arial.ttf"),
         PathBuf::from("/usr/share/fonts/truetype/inter/Inter-Regular.ttf"),
         PathBuf::from("/usr/share/fonts/TTF/DejaVuSans.ttf"),
         PathBuf::from("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
@@ -34,6 +35,7 @@ pub fn fonts(ctx: &Context) {
     ];
     let bold_candidates = [
         win_fonts.join("segoeuib.ttf"),
+        PathBuf::from("/System/Library/Fonts/Supplemental/Arial Bold.ttf"),
         PathBuf::from("/usr/share/fonts/truetype/inter/Inter-SemiBold.ttf"),
         PathBuf::from("/usr/share/fonts/TTF/DejaVuSans-Bold.ttf"),
         PathBuf::from("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),

@@ -18,6 +18,16 @@ use valkyria_ui::extra_menus::{ConfirmLinkAction, ConfirmLinkState, confirm_link
 use valkyria_ui::{ScaledResolution, ScreenDrawBatches, mouse_to_gui};
 use valkyria_world::BlockHit;
 
+fn open_target(target: impl AsRef<std::ffi::OsStr>) {
+    #[cfg(windows)]
+    let opener = "explorer.exe";
+    #[cfg(target_os = "macos")]
+    let opener = "/usr/bin/open";
+    #[cfg(target_os = "linux")]
+    let opener = "xdg-open";
+    let _ = std::process::Command::new(opener).arg(target).spawn();
+}
+
 impl GameSession {
     pub fn handle_confirm_link_click(&mut self, resolution: ScaledResolution, mouse_x_px: f32, mouse_y_px: f32) {
         let Some(act) = confirm_link_click_at(resolution, mouse_x_px, mouse_y_px) else {
@@ -34,10 +44,7 @@ impl GameSession {
                         });
                     if safe_url {
                         log::info!("User confirmed opening chat link: {}", st.url);
-                        #[cfg(windows)]
-                        {
-                            let _ = std::process::Command::new("explorer.exe").arg(&st.url).spawn();
-                        }
+                        open_target(&st.url);
                     } else {
                         log::warn!("Blocked unsafe chat URL: {}", st.url);
                     }
@@ -98,10 +105,7 @@ impl GameSession {
                                 self.confirm_link_screen = Some(ConfirmLinkState::new(url));
                             } else {
                                 log::info!("Opening chat link: {}", url);
-                                #[cfg(windows)]
-                                {
-                                    let _ = std::process::Command::new("explorer.exe").arg(&url).spawn();
-                                }
+                                open_target(&url);
                             }
                         }
                     }
@@ -112,10 +116,7 @@ impl GameSession {
                         let p = std::path::Path::new(&path);
                         if p.is_file() {
                             log::info!("Opening local file from chat: {}", path);
-                            #[cfg(windows)]
-                            {
-                                let _ = std::process::Command::new("explorer.exe").arg(p).spawn();
-                            }
+                            if let Ok(path) = p.canonicalize() { open_target(path); }
                         } else {
                             log::warn!("Ignored missing local chat file target: {}", path);
                         }

@@ -48,18 +48,33 @@ struct SavedServer {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 enum GameRenderer {
+    #[cfg(not(target_os = "linux"))]
     Auto,
+    #[cfg(not(target_os = "macos"))]
     Vulkan,
     #[cfg(windows)]
     Dx12,
+    #[cfg(windows)]
     #[default]
     #[serde(other)]
     VulkanFast,
+    #[cfg(target_os = "macos")]
+    #[default]
+    #[serde(other)]
+    Metal,
+    #[cfg(target_os = "linux")]
+    #[default]
+    #[serde(other)]
+    Auto,
 }
 
 impl GameRenderer {
     const CHOICES: &'static [Self] = &[
+        #[cfg(windows)]
         Self::VulkanFast,
+        #[cfg(target_os = "macos")]
+        Self::Metal,
+        #[cfg(not(target_os = "macos"))]
         Self::Vulkan,
         #[cfg(windows)]
         Self::Dx12,
@@ -68,7 +83,11 @@ impl GameRenderer {
 
     fn label(self) -> &'static str {
         match self {
+            #[cfg(windows)]
             Self::VulkanFast => "Vulkan Fast",
+            #[cfg(target_os = "macos")]
+            Self::Metal => "Metal",
+            #[cfg(not(target_os = "macos"))]
             Self::Vulkan => "Vulkan (wgpu)",
             #[cfg(windows)]
             Self::Dx12 => "DirectX 12 (wgpu)",
@@ -78,7 +97,11 @@ impl GameRenderer {
 
     fn description(self) -> &'static str {
         match self {
+            #[cfg(windows)]
             Self::VulkanFast => "Optimized Vulkan path. Default.",
+            #[cfg(target_os = "macos")]
+            Self::Metal => "Native graphics on macOS.",
+            #[cfg(not(target_os = "macos"))]
             Self::Vulkan => "Standard Vulkan rendering.",
             #[cfg(windows)]
             Self::Dx12 => "Use DirectX 12 on Windows.",
@@ -87,18 +110,27 @@ impl GameRenderer {
     }
 
     fn uses_vulkan_device(self) -> bool {
-        matches!(self, Self::VulkanFast | Self::Vulkan)
+        self.backend().0 == "vulkan"
+    }
+
+    fn backend(self) -> (&'static str, &'static str) {
+        match self {
+            #[cfg(windows)]
+            Self::VulkanFast => ("vulkan", "1"),
+            #[cfg(not(target_os = "macos"))]
+            Self::Vulkan => ("vulkan", "0"),
+            #[cfg(windows)]
+            Self::Dx12 => ("dx12", "0"),
+            #[cfg(target_os = "macos")]
+            Self::Metal => ("metal", "0"),
+            Self::Auto => ("auto", "0"),
+        }
     }
 
     fn apply(self, cmd: &mut Command, vulkan_gpu: &str) {
-        let backend = match self {
-            Self::VulkanFast | Self::Vulkan => "vulkan",
-            #[cfg(windows)]
-            Self::Dx12 => "dx12",
-            Self::Auto => "auto",
-        };
+        let (backend, fast) = self.backend();
         cmd.env("VALKYRIA_BACKEND", backend)
-            .env("VALKYRIA_VK_FAST", if self == Self::VulkanFast { "1" } else { "0" });
+            .env("VALKYRIA_VK_FAST", fast);
         if self.uses_vulkan_device() && !vulkan_gpu.is_empty() {
             cmd.env(valkyria_core::gpu::DEVICE_ENV, vulkan_gpu);
         } else {
@@ -191,6 +223,31 @@ const CLIENT_BIN_NAME: &str = if cfg!(windows) {
     "valkyria-muninn"
 };
 
+// AppImage mounts and signed .app bundles are read-only. Keep login and
+// preferences under a private per-user directory across upgrades.
+#[cfg(unix)]
+fn data_root(home: &Path, xdg: Option<PathBuf>) -> PathBuf {
+    if cfg!(target_os = "macos") {
+        home.join("Library/Application Support/VALK")
+    } else {
+        xdg.filter(|p| p.is_absolute())
+            .unwrap_or_else(|| home.join(".local/share"))
+            .join("valk")
+    }
+}
+
+#[cfg(unix)]
+fn detect_root_dir() -> PathBuf {
+    use std::os::unix::fs::DirBuilderExt;
+    let home = std::env::var_os("HOME").map(PathBuf::from)
+        .filter(|p| p.is_absolute()).expect("A home directory is required");
+    let root = data_root(&home, std::env::var_os("XDG_DATA_HOME").map(PathBuf::from));
+    fs::DirBuilder::new().recursive(true).mode(0o700)
+        .create(root.join(".local")).expect("Cannot create VALK user directory");
+    root
+}
+
+#[cfg(windows)]
 fn detect_root_dir() -> PathBuf {
     // Desktop shortcuts may start in an arbitrary working directory.
     let exe = std::env::current_exe().expect("launcher path");
@@ -204,6 +261,14 @@ fn detect_root_dir() -> PathBuf {
     bin.to_owned()
 }
 
+#[cfg(unix)]
+fn find_client_binary(_: &Path) -> Option<(PathBuf, &'static str)> {
+    // Never start a client from writable game data or the working directory.
+    let sibling = std::env::current_exe().ok()?.with_file_name(CLIENT_BIN_NAME);
+    sibling.is_file().then_some((sibling, "Bundled"))
+}
+
+#[cfg(windows)]
 fn find_client_binary(root_dir: &Path) -> Option<(PathBuf, &'static str)> {
     let installed = root_dir.join(CLIENT_BIN_NAME);
     if installed.is_file() {
@@ -258,7 +323,9 @@ fn open_folder_in_explorer(path: &Path) {
     {
         let _ = Command::new("explorer.exe").arg(path).spawn();
     }
-    #[cfg(not(windows))]
+    #[cfg(target_os = "macos")]
+    let _ = Command::new("/usr/bin/open").arg(path).spawn();
+    #[cfg(target_os = "linux")]
     {
         let _ = Command::new("xdg-open").arg(path).spawn();
     }
@@ -855,6 +922,15 @@ impl Session {
 }
 
 fn main() -> eframe::Result<()> {
+    if std::env::args_os().nth(1).is_some_and(|arg| arg == "--check-bundle") {
+        let exe = find_client_binary(&detect_root_dir()).expect("Missing Muninn binary").0;
+        let output = Command::new(exe).arg("--version").output().expect("Cannot start Muninn");
+        assert!(output.status.success());
+        let version = String::from_utf8(output.stdout).expect("Invalid client version");
+        assert_eq!(version.trim(), concat!("VALK Muninn ", env!("CARGO_PKG_VERSION")));
+        println!("{} / {}", version.trim(), GameRenderer::default().label());
+        return Ok(());
+    }
     view::run()
 }
 #[cfg(test)]
@@ -950,7 +1026,7 @@ mod tests {
         let env_value = |key: &str| cmd.get_envs()
             .find_map(|(name, value)| (name == key).then_some(value).flatten())
             .and_then(|v| v.to_str());
-        assert_eq!(env_value(valkyria_core::gpu::DEVICE_ENV), Some(cfg.vulkan_gpu.as_str()));
+        assert_eq!(env_value(valkyria_core::gpu::DEVICE_ENV), cfg.game_renderer.uses_vulkan_device().then_some(cfg.vulkan_gpu.as_str()));
         assert_eq!(env_value("VALK_WEAK_GPU"), Some("1"));
         assert_eq!(env_value("VALK_DISCORD_CONFIG"), Some(LAUNCHER_CONFIG_REL));
         assert_eq!(env_value("VALK_MENU_THEME"), Some("black"));
@@ -967,7 +1043,7 @@ mod tests {
         );
         assert!(
             cmd.get_envs()
-                .any(|(k, v)| k == "VALKYRIA_BACKEND" && v.unwrap() == "vulkan")
+                .any(|(k, v)| k == "VALKYRIA_BACKEND" && v.unwrap() == cfg.game_renderer.backend().0)
         );
         fs::remove_dir_all(&root).unwrap();
     }
@@ -1032,7 +1108,11 @@ mod tests {
     #[test]
     fn renderer_controls_backend_fast_path_and_device_override_together() {
         for (renderer, backend, fast, gpu) in [
+            #[cfg(target_os = "macos")]
+            (GameRenderer::Metal, "metal", "0", None),
+            #[cfg(windows)]
             (GameRenderer::VulkanFast, "vulkan", "1", Some("card")),
+            #[cfg(not(target_os = "macos"))]
             (GameRenderer::Vulkan, "vulkan", "0", Some("card")),
             #[cfg(windows)]
             (GameRenderer::Dx12, "dx12", "0", None),
@@ -1047,7 +1127,7 @@ mod tests {
             assert_eq!(env(valkyria_core::gpu::DEVICE_ENV), gpu);
         }
         let unknown: LauncherConfig = serde_json::from_str(r#"{"game_renderer":"unknown"}"#).unwrap();
-        assert_eq!(unknown.game_renderer, GameRenderer::VulkanFast);
+        assert_eq!(unknown.game_renderer, GameRenderer::default());
     }
 
     #[test]
