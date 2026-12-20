@@ -14,7 +14,9 @@
 
 <p align="center">
   <a href="https://github.com/Encryptyng/VALK/releases/download/v0.2.14/VALK-Setup-x64.exe"><img src="docs/readme/download.svg" width="272" alt="Download VALK for Windows x64"></a><br>
-  <sub>v0.2.14 · Windows x64 · Personal, non-commercial use</sub>
+  <a href="https://github.com/Encryptyng/VALK/releases/download/v0.2.14-desktop.1/VALK-Linux-x86_64.AppImage">Linux x64 · AppImage</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Encryptyng/VALK/releases/download/v0.2.14-desktop.1/VALK-macOS-universal.dmg">macOS · Universal DMG</a><br>
+  <sub>Windows stable · Linux and macOS preview · Personal, non-commercial use</sub>
 </p>
 
 <p align="center">
@@ -32,9 +34,21 @@ You can inspect the code, build Muninn and change your own private copy. Keep mo
 
 Redistributing the client or its source, releasing a rebranded version and making money from VALK require prior written permission. GitHub’s platform rights and separate third-party licenses remain in effect. See the [VALK Personal Use License](LICENSE) or [русская версия](LICENSE.ru.txt). For permissions, contact [encrypted@valkclient.com](mailto:encrypted@valkclient.com).
 
+## Install VALK
+
+| Platform | Installation |
+| --- | --- |
+| Windows x64 | Close VALK and run [VALK Setup](https://github.com/Encryptyng/VALK/releases/download/v0.2.14/VALK-Setup-x64.exe). |
+| Linux x86-64 | Allow the [AppImage](https://github.com/Encryptyng/VALK/releases/download/v0.2.14-desktop.1/VALK-Linux-x86_64.AppImage) to run as a program and open it. Use a current graphics driver, ALSA and curl. |
+| macOS 12+ | Open the [universal DMG](https://github.com/Encryptyng/VALK/releases/download/v0.2.14-desktop.1/VALK-macOS-universal.dmg) and drag VALK to Applications. Works with Apple Silicon and Intel. |
+
+Linux and macOS are [preview builds](https://github.com/Encryptyng/VALK/releases/tag/v0.2.14-desktop.1). Replace the AppImage or application manually to update. The Mac app is ad-hoc signed and has no Apple notarization. Gatekeeper may block opening it. On Linux without FUSE, use `./VALK-Linux-x86_64.AppImage --appimage-extract-and-run`.
+
+Launcher preferences live under `$XDG_DATA_HOME/valk` (defaults to `~/.local/share/valk`) on Linux and `~/Library/Application Support/VALK` on macOS. Game files use the standard Minecraft directory. Back up your worlds before trying a preview.
+
 ## First launch
 
-1. Close any running copy of VALK and run [VALK-Setup-x64.exe](https://github.com/Encryptyng/VALK/releases/download/v0.2.14/VALK-Setup-x64.exe). The installer includes both the launcher and Muninn.
+1. Open VALK. Each package includes both the launcher and Muninn.
 2. Select **Sign in with Microsoft** and complete sign-in in your browser. Use an account that owns Minecraft Java Edition.
 3. Choose **Muninn** and click **Set up and play** or **Launch**. VALK looks for your existing 1.8.9 files and downloads missing resources from Mojang.
 4. Press **Right Shift** in game to open the mod library. Choose **Edit HUD** to drag, resize or lock widgets.
@@ -68,12 +82,13 @@ Open **Settings → Minecraft → Graphics renderer**, choose a mode and click *
 
 | Mode | When to use it |
 | --- | --- |
-| **Vulkan Fast** | The default path for a Vulkan-capable GPU. |
+| **Vulkan Fast** | Default on Windows with a Vulkan-capable GPU. |
 | **Vulkan (wgpu)** | Try the standard Vulkan path if you see rendering issues. |
 | **DirectX 12 (wgpu)** | Use the Windows graphics backend if Vulkan is unavailable or unstable. |
-| **Auto (wgpu)** | Let wgpu choose the graphics API. |
+| **Auto (wgpu)** | Let wgpu choose the graphics API. Default on Linux. |
+| **Metal** | Default on macOS. |
 
-The graphics card picker applies to both Vulkan modes. Your selection is saved when you switch to another renderer.
+The graphics card picker is available in explicit Vulkan modes. Your selection is saved when you switch to another renderer.
 
 ## Build from source
 
@@ -83,7 +98,11 @@ Use a current stable Rust toolchain with Rust 2024 support and a native linker. 
 cargo build --locked --release
 ```
 
-Run `target/release/valkyria-launcher.exe` on Windows. Keep `valkyria-muninn.exe` in the same folder. For a source snapshot, download [VALK-source-0.2.14.zip](https://github.com/Encryptyng/VALK/releases/download/v0.2.14/VALK-source-0.2.14.zip).
+Run `target/release/valkyria-launcher` (append `.exe` on Windows). Keep the Muninn executable in the same folder. Run the launcher with `--check-bundle` to verify that it finds and starts the matching game binary without signing in.
+
+On Ubuntu, install `build-essential pkg-config libasound2-dev libxkbcommon-dev libwayland-dev libx11-dev libgl1-mesa-dev curl squashfs-tools`. Run `bash packaging/linux.sh` after the release build. On macOS, install the Xcode command line tools. Pass the directories containing the ARM64 and x86-64 release builds, in that order, to `bash packaging/macos.sh`. Both scripts write to `dist/`.
+
+The [Desktop builds workflow](.github/workflows/desktop.yml) runs native builds and packages for both platforms. It can also be started manually from the Actions tab.
 
 <details>
 <summary><b>Workspace and tests</b></summary>
